@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "CppUnitTest.h"
+#include "PortableTest.h"
 
 #include <stdio.h>
 #define _USE_MATH_DEFINES // for C++
@@ -9,7 +9,6 @@
 
 #include <MapManager.h>
 
-using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 using namespace TheWorld_MapManager;
 
 namespace TheWorldMapManagerUnitTest
@@ -75,7 +74,7 @@ namespace TheWorldMapManagerUnitTest
 			bDeleted = mapManager.eraseWD(WD1);
 			Assert::IsTrue(!bDeleted);
 
-			_int64 rowid = mapManager.addWD(WD1);
+			int64_t rowid = mapManager.addWD(WD1);
 			Assert::IsTrue(rowid != -1);
 
 			int iNum1 = mapManager.getNumVertexMarkedForUpdate();
@@ -111,7 +110,7 @@ namespace TheWorldMapManagerUnitTest
 			Assert::IsTrue(iNumZero == 0);
 
 			// run
-			__int64 rowid = mapManager.addWD(WD1);
+			int64_t rowid = mapManager.addWD(WD1);
 			Assert::IsTrue(rowid != -1);
 
 			mapManager.UpdateValues();
@@ -139,7 +138,7 @@ namespace TheWorldMapManagerUnitTest
 			Assert::IsTrue(iNumZero == 0);
 
 			// run
-			__int64 rowid = mapManager.addWD(WD1);
+			int64_t rowid = mapManager.addWD(WD1);
 			Assert::IsTrue(rowid != -1);
 			bDeleted = mapManager.eraseWD(WD1);
 			Assert::IsTrue(bDeleted);
@@ -148,4 +147,14 @@ namespace TheWorldMapManagerUnitTest
 			Assert::IsTrue(iNumZero == 0);
 		}
 	};
+}
+
+int main()
+{
+	PortableTest::TestRunner runner;
+	runner.run("TheWorldMapManagerUnitTest", "TestMethodCreateWD", [] { TheWorldMapManagerUnitTest::TheWorldMapManagerUnitTest test; test.TestMethodCreateWD(); });
+	runner.run("TheWorldMapManagerUnitTest", "TestMethodAddAndEraseWD1", [] { TheWorldMapManagerUnitTest::TheWorldMapManagerUnitTest test; test.TestMethodAddAndEraseWD1(); });
+	runner.run("TheWorldMapManagerUnitTest", "TestMethodAddAndEraseWD2", [] { TheWorldMapManagerUnitTest::TheWorldMapManagerUnitTest test; test.TestMethodAddAndEraseWD2(); });
+	runner.run("TheWorldMapManagerUnitTest", "TestMethodAddAndEraseWD3", [] { TheWorldMapManagerUnitTest::TheWorldMapManagerUnitTest test; test.TestMethodAddAndEraseWD3(); });
+	return runner.finish();
 }

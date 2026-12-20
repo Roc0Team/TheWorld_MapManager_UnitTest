@@ -1,18 +1,19 @@
 # TheWorld_MapManager_UnitTest
 
-The existing native Visual Studio test project is included in `..\build\TerrainTechDemo.sln` and in the top-level CMake build. The x64 configurations use MSVC v145 and C++20. MapManager and Utils must be built before linking the tests; both workflows handle these dependencies automatically.
+Test nativi portabili per `TheWorld_MapManager`. Il progetto CMake genera un eseguibile standard eseguibile con CTest su Windows e Linux, senza dipendere da MSTest/Visual Studio Test Framework.
 
-From `TerrainTechDemo`, build with:
-
-```powershell
-msbuild .\build\TerrainTechDemo.sln /t:TheWorld_MapManager_UnitTest /m /p:Configuration=Debug /p:Platform=x64
-```
-
-Alternatively, after configuring the top-level CMake project:
+Da `TerrainTechDemo`:
 
 ```powershell
 cmake --build .\build\out\cmake --config Debug --target TheWorld_MapManager_UnitTest
 ctest --test-dir .\build\out\cmake -C Debug -R '^TheWorld_MapManager_UnitTest$' --output-on-failure
 ```
 
-Outputs are `build\x64\TheWorld_MapManager_UnitTest_d.dll` (Debug) and `build\x64\TheWorld_MapManager_UnitTest.dll` (Release). Use Visual Studio Test Explorer to select individual tests. `TestMethodCreateWD` checks WorldDefiner calculations; the three `TestMethodAddAndEraseWD*` tests modify MapManager data and require a configured, disposable database environment.
+Su Linux:
+
+```bash
+cmake --build build/out/cmake-linux --target TheWorld_MapManager_UnitTest
+ctest --test-dir build/out/cmake-linux -R '^TheWorld_MapManager_UnitTest$' --output-on-failure
+```
+
+L'eseguibile viene generato in `build/x64` con nome `TheWorld_MapManager_UnitTest_d` in Debug e `TheWorld_MapManager_UnitTest` in Release. `TestMethodCreateWD` verifica i calcoli di `WorldDefiner`; i tre test `TestMethodAddAndEraseWD*` modificano dati MapManager e richiedono un database configurato e disposable. Il test usa `TheWorld_MapManager.json` presente nella cartella `native` dell'addon, copiato automaticamente nella directory di build.
