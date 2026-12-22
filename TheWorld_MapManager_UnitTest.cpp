@@ -25,7 +25,7 @@ namespace TheWorldMapManagerUnitTest
 			float azimuthResulting = (float)0.982793748;
 			float azimuthDegreeResulting = (float)56.3099327;
 
-			WorldDefiner WD1(posX, posZ, WDType::elevator, (WDFunctionType)-1, 0.5, 5000);
+			WorldDefiner WD1(posX, posZ, WDType::elevator, (WDFunctionType::notSet), 0.5, 5000);
 			float radius = WD1.getRadius();
 			float azimuth = WD1.getAzimuth();
 			float azimuthDegree = WD1.getAzimuthDegree();
@@ -33,7 +33,7 @@ namespace TheWorldMapManagerUnitTest
 			Assert::AreEqual(azimuth, azimuthResulting, azimuth / 1000000);
 			Assert::AreEqual(azimuthDegree, azimuthDegreeResulting, azimuthDegree / 1000000);
 
-			WorldDefiner WD2(-posX, posZ, WDType::elevator, (WDFunctionType)-1, 0.5, 5000);
+			WorldDefiner WD2(-posX, posZ, WDType::elevator, (WDFunctionType::notSet), 0.5, 5000);
 			radius = WD2.getRadius();
 			azimuth = WD2.getAzimuth();
 			azimuthDegree = WD2.getAzimuthDegree();
@@ -41,7 +41,7 @@ namespace TheWorldMapManagerUnitTest
 			Assert::AreEqual(azimuth, (float)M_PI - azimuthResulting, azimuth / 1000000);
 			Assert::AreEqual(azimuthDegree, (float)180 - azimuthDegreeResulting, azimuthDegree / 1000000);
 
-			WorldDefiner WD3(-posX, -posZ, WDType::elevator, (WDFunctionType)-1, 0.5, 5000);
+			WorldDefiner WD3(-posX, -posZ, WDType::elevator, (WDFunctionType::notSet), 0.5, 5000);
 			radius = WD3.getRadius();
 			azimuth = WD3.getAzimuth();
 			azimuthDegree = WD3.getAzimuthDegree();
@@ -49,7 +49,7 @@ namespace TheWorldMapManagerUnitTest
 			Assert::AreEqual(azimuth, (float)M_PI + azimuthResulting, azimuth / 1000000);
 			Assert::AreEqual(azimuthDegree, (float)180 + azimuthDegreeResulting, azimuthDegree / 1000000);
 
-			WorldDefiner WD4(posX, -posZ, WDType::elevator, (WDFunctionType)-1, 0.5, 5000);
+			WorldDefiner WD4(posX, -posZ, WDType::elevator, (WDFunctionType::notSet), 0.5, 5000);
 			radius = WD4.getRadius();
 			azimuth = WD4.getAzimuth();
 			azimuthDegree = WD4.getAzimuthDegree();
