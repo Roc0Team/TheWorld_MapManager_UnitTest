@@ -47,7 +47,7 @@ target_link_libraries(TheWorld_MapManager_UnitTest PRIVATE
 	TheWorld_Utils
 )
 if(MSVC)
-	target_compile_options(TheWorld_MapManager_UnitTest PRIVATE /W3 /sdl /permissive- /Zc:__cplusplus)
+	target_compile_options(TheWorld_MapManager_UnitTest PRIVATE /W3 /sdl /permissive- /Zc:__cplusplus /utf-8)
 else()
 	target_compile_options(TheWorld_MapManager_UnitTest PRIVATE -Wno-unknown-pragmas)
 endif()
