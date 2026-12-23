@@ -65,13 +65,13 @@ namespace TheWorldMapManagerUnitTest
 
 			// init
 			WorldDefiner WD1(2, 3, WDType::elevator, WDFunctionType::MaxEffectOnWD, (float)0.5, (float)50);
-			bool bDeleted = mapManager.eraseWD(WD1);
+			mapManager.eraseWD(WD1);
 			mapManager.UpdateValues();
 			int iNumZero = mapManager.getNumVertexMarkedForUpdate();
 			Assert::IsTrue(iNumZero == 0);
 
 			// run
-			bDeleted = mapManager.eraseWD(WD1);
+			bool bDeleted = mapManager.eraseWD(WD1);
 			Assert::IsTrue(!bDeleted);
 
 			int64_t rowid = mapManager.addWD(WD1);
@@ -104,7 +104,7 @@ namespace TheWorldMapManagerUnitTest
 
 			// init
 			WorldDefiner WD1(2, 3, WDType::elevator, WDFunctionType::MaxEffectOnWD, (float)0.5, (float)50);
-			bool bDeleted = mapManager.eraseWD(WD1);
+			mapManager.eraseWD(WD1);
 			mapManager.UpdateValues();
 			int iNumZero = mapManager.getNumVertexMarkedForUpdate();
 			Assert::IsTrue(iNumZero == 0);
@@ -117,7 +117,7 @@ namespace TheWorldMapManagerUnitTest
 			iNumZero = mapManager.getNumVertexMarkedForUpdate();
 			Assert::IsTrue(iNumZero == 0);
 
-			bDeleted = mapManager.eraseWD(WD1);
+			bool bDeleted = mapManager.eraseWD(WD1);
 			Assert::IsTrue(bDeleted);
 
 			mapManager.UpdateValues();
@@ -132,7 +132,7 @@ namespace TheWorldMapManagerUnitTest
 
 			// init
 			WorldDefiner WD1(2, 3, WDType::elevator, WDFunctionType::MaxEffectOnWD, (float)0.5, (float)50);
-			bool bDeleted = mapManager.eraseWD(WD1);
+			mapManager.eraseWD(WD1);
 			mapManager.UpdateValues();
 			int iNumZero = mapManager.getNumVertexMarkedForUpdate();
 			Assert::IsTrue(iNumZero == 0);
@@ -140,7 +140,7 @@ namespace TheWorldMapManagerUnitTest
 			// run
 			int64_t rowid = mapManager.addWD(WD1);
 			Assert::IsTrue(rowid != -1);
-			bDeleted = mapManager.eraseWD(WD1);
+			bool bDeleted = mapManager.eraseWD(WD1);
 			Assert::IsTrue(bDeleted);
 			mapManager.UpdateValues();
 			iNumZero = mapManager.getNumVertexMarkedForUpdate();
